@@ -98,6 +98,7 @@ const footer = () => `
     <div class="container footer__grid">
       <div class="footer__brand">
         <strong>${SITE.name}</strong>
+        <p class="footer__eyebrow">Guías claras, sin promesas milagro</p>
         <p class="footer__tagline">Bienestar que se entiende y se aplica</p>
         <p class="footer__desc">${SITE.description}</p>
         <span class="footer__legal">© ${new Date().getFullYear()} · Contenido informativo, no es consejo médico.</span>
@@ -210,7 +211,7 @@ const indexContent = `
         <p class="hero__count"><strong>${posts.length}</strong> artículos publicados</p>
       </div>
     </section>
-  </main>`;`;
+  </main>`;
 
 write(
   'index.html',
