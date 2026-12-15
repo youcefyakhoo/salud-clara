@@ -1,5 +1,7 @@
 # Salud Clara - blog estático privacy-first
 
+**Publicado:** https://salud-clara.pages.dev · **Repo:** https://github.com/youcefyakhoo/salud-clara
+
 Blog de salud y bienestar en HTML estático, generado con Node (sin dependencias), pensado para
 **GitHub + Cloudflare Pages** y para que n8n le agregue artículos automáticamente.
 

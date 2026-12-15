@@ -10,7 +10,7 @@ const SITE = {
   tagline: 'Salud y bienestar sin ruido',
   description:
     'Artículos de salud y bienestar explicados simple: hábitos, nutrición, sueño y prevención.',
-  url: 'https://saludclara.pages.dev',
+  url: 'https://salud-clara.pages.dev',
   author: 'Equipo Salud Clara',
   email: 'hola@saludclara.pages.dev',
   locale: 'es_ES',
