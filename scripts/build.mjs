@@ -80,7 +80,7 @@ const header = (current = '') => {
   <header class="site-header">
     <div class="container">
       <a class="brand" href="/">
-        <span class="brand__mark" aria-hidden="true">S</span>
+        <img class="brand__logo" src="/assets/logo.svg" alt="" width="34" height="34">
         ${SITE.name}
       </a>
       <nav class="nav" aria-label="Principal">

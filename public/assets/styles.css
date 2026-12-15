@@ -125,16 +125,10 @@ a:hover {
   text-decoration: none;
 }
 
-.brand__mark {
+.brand__logo {
   width: 34px;
   height: 34px;
-  border-radius: 8px;
-  background: var(--accent);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  font-size: 1rem;
-  font-weight: 700;
+  display: block;
 }
 
 .nav {

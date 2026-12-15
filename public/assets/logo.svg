@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Salud Clara">
+  <defs>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9ccc65"/>
+      <stop offset=".55" stop-color="#43a047"/>
+      <stop offset="1" stop-color="#1b5e20"/>
+    </linearGradient>
+    <linearGradient id="person" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#42a5f5"/>
+      <stop offset="1" stop-color="#1565c0"/>
+    </linearGradient>
+    <linearGradient id="cross" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#aed581"/>
+      <stop offset="1" stop-color="#2e7d32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Corazón de hojas -->
+  <path d="M32 56 C 12 44 4 34 6 22 C 8 10 22 6 32 18 C 42 6 56 10 58 22 C 60 34 52 44 32 56 Z"
+        fill="none" stroke="url(#leaf)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Persona -->
+  <circle cx="32" cy="25" r="4.6" fill="url(#person)"/>
+  <path d="M32 31 L32 39" stroke="url(#person)" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M32 33 C 27 35 24 39 23 44" stroke="url(#person)" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <path d="M32 33 C 37 35 40 39 41 44" stroke="url(#person)" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <path d="M32 39 L27 49" stroke="url(#person)" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M32 39 L37 49" stroke="url(#person)" stroke-width="3.6" stroke-linecap="round"/>
+
+  <!-- Cruz médica -->
+  <path d="M47 32 h6 v7 h7 v6 h-7 v7 h-6 v-7 h-7 v-6 h7 z" fill="url(#cross)"/>
+</svg>
