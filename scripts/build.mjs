@@ -94,24 +94,31 @@ const header = (current = '') => {
 };
 
 const footer = () => `
-  <footer class="site-footer">
-    <div class="container footer__grid">
-      <div class="footer__brand">
+  <footer class=\"site-footer\">
+    <div class=\"container footer__grid\">
+      <div class=\"footer__brand\">
         <strong>${SITE.name}</strong>
-        <p class="footer__eyebrow">Guías claras, sin promesas milagro</p>
-        <p class="footer__tagline">Bienestar que se entiende y se aplica</p>
-        <p class="footer__desc">${SITE.description}</p>
-        <span class="footer__legal">© ${new Date().getFullYear()} · Contenido informativo, no es consejo médico.</span>
+        <p class=\"footer__eyebrow\">Guías claras, sin promesas milagro</p>
+        <p class=\"footer__tagline\">Bienestar que se entiende y se aplica</p>
+        <p class=\"footer__desc\">${SITE.description}</p>
+        <span class=\"footer__legal\">© ${new Date().getFullYear()} · Contenido informativo, no es consejo médico.</span>
       </div>
-      <nav aria-label="Pie de página">
-        <a href="/about.html">Sobre</a>
-        <a href="/privacy.html">Privacidad</a>
-        <a href="/rss.xml">RSS</a>
-        <a href="/sitemap.xml">Sitemap</a>
-      </nav>
+      <div class=\"footer__side\">
+        <p class=\"hero__aside-label\">Temas</p>
+        <ul class=\"hero__topics\">
+          ${['Nutrición','Sueño','Movimiento','Prevención','Hábitos'].map((t) => `<li>${escapeHtml(t)}</li>`).join('')}
+        </ul>
+        <p class=\"hero__count\"><strong>${posts.length}</strong> artículos publicados</p>
+        <nav aria-label=\"Pie de página\" class=\"footer__nav\">
+          <a href=\"/about.html\">Sobre</a>
+          <a href=\"/privacy.html\">Privacidad</a>
+          <a href=\"/rss.xml\">RSS</a>
+          <a href=\"/sitemap.xml\">Sitemap</a>
+        </nav>
+      </div>
     </div>
   </footer>
-  <script src="/assets/app.js" defer></script>
+  <script src=\"/assets/app.js\" defer></script>
 </body>
 </html>`;
 
@@ -199,17 +206,6 @@ const indexContent = `
       <ul class="post-grid">
         ${posts.map((post, index) => postCard(post, index, covers[post.slug])).join('\n')}
       </ul>
-    </section>
-    <section class="topics-bar">
-      <div class="container topics-bar__inner">
-        <div>
-          <p class="hero__aside-label">Temas</p>
-          <ul class="hero__topics">
-            ${topics.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}
-          </ul>
-        </div>
-        <p class="hero__count"><strong>${posts.length}</strong> artículos publicados</p>
-      </div>
     </section>
   </main>`;
 

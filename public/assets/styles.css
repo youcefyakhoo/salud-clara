@@ -685,6 +685,25 @@ a:hover {
 
 .footer__brand { max-width: 56ch; }
 
+.footer__side {
+  margin-left: auto;
+  max-width: 360px;
+}
+
+.footer__side .hero__topics {
+  margin-bottom: 0.9rem;
+}
+
+.footer__side .hero__count {
+  margin-bottom: 1rem;
+}
+
+.footer__nav {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
 .site-footer strong {
   color: var(--text);
   font-size: 1.05rem;
