@@ -95,10 +95,12 @@ const header = (current = '') => {
 
 const footer = () => `
   <footer class="site-footer">
-    <div class="container">
-      <div>
+    <div class="container footer__grid">
+      <div class="footer__brand">
         <strong>${SITE.name}</strong>
-        <span>© ${new Date().getFullYear()} · Contenido informativo, no es consejo médico.</span>
+        <p class="footer__tagline">Bienestar que se entiende y se aplica</p>
+        <p class="footer__desc">${SITE.description}</p>
+        <span class="footer__legal">© ${new Date().getFullYear()} · Contenido informativo, no es consejo médico.</span>
       </div>
       <nav aria-label="Pie de página">
         <a href="/about.html">Sobre</a>
@@ -181,30 +183,34 @@ const coverFor = (post) => {
 
 // ---------- páginas ----------
 
-const heroWords = SITE.tagline.split(' ');
-const heroLead = heroWords.slice(0, -2).join(' ');
-const heroEm = heroWords.slice(-2).join(' ');
-
 const covers = {};
 for (const post of posts) covers[post.slug] = coverFor(post);
 
+const topics = ['Nutrición', 'Sueño', 'Movimiento', 'Prevención', 'Hábitos'];
+
 const indexContent = `
   <main>
-    <section class="hero container">
-      <span class="hero__kicker">Salud y bienestar</span>
-      <h1>${heroLead} <em>${heroEm}</em></h1>
-      <p>${SITE.description}</p>
-    </section>
-    <section class="section container">
+    <section class="section container home-articles">
       <div class="section__head">
-        <h2>Últimos artículos</h2>
+        <h1>Últimos artículos</h1>
         <a href="/rss.xml">RSS</a>
       </div>
       <ul class="post-grid">
         ${posts.map((post, index) => postCard(post, index, covers[post.slug])).join('\n')}
       </ul>
     </section>
-  </main>`;
+    <section class="topics-bar">
+      <div class="container topics-bar__inner">
+        <div>
+          <p class="hero__aside-label">Temas</p>
+          <ul class="hero__topics">
+            ${topics.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}
+          </ul>
+        </div>
+        <p class="hero__count"><strong>${posts.length}</strong> artículos publicados</p>
+      </div>
+    </section>
+  </main>`;`;
 
 write(
   'index.html',
