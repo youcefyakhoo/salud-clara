@@ -42,19 +42,23 @@
     </div>
   </header>
   <main>
-    <section class="hero container">
-      <span class="hero__kicker">Salud y bienestar</span>
-      <h1>Salud y bienestar <em>sin ruido</em></h1>
-      <p>Artículos de salud y bienestar explicados simple: hábitos, nutrición, sueño y prevención.</p>
-    </section>
-    <section class="section container">
-      <div class="section__head">
-        <h2>Últimos artículos</h2>
-        <a href="/rss.xml">RSS</a>
+    <section class="section container home-articles">
+      <div class="filters">
+        <div class="filters__top">
+          <label class="search" aria-label="Buscar artículos">
+            <svg class="search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="article-search" class="search__input" type="search" placeholder="Buscar artículos..." autocomplete="off" spellcheck="false">
+          </label>
+          <p class="filters__count"><span id="results-count">9</span> artículos</p>
+        </div>
+        <div class="filters__tags" aria-label="Filtrar por tema">
+          <button class="filter-pill is-active" type="button" data-filter="all">Todos</button>
+          <button class="filter-pill" type="button" data-filter="nutrición">Nutrición</button><button class="filter-pill" type="button" data-filter="sueño">Sueño</button><button class="filter-pill" type="button" data-filter="movimiento">Movimiento</button><button class="filter-pill" type="button" data-filter="prevención">Prevención</button><button class="filter-pill" type="button" data-filter="hábitos">Hábitos</button>
+        </div>
       </div>
-      <ul class="post-grid">
+      <ul class="post-grid" id="posts-grid">
         
-  <li class="post-card post-card--featured">
+  <li class="post-card post-card--featured" data-search="dolor articular: guía completa para entenderlo y aliviarlo con la alimentación qué ocurre dentro de la articulación, por qué inflama y qué papel juegan la vitamina d, el calcio, el colágeno, el omega-3 y el boro. una guía práctica, sin promesas mágicas. dolor articular nutrición guía" data-tags="dolor articular|nutrición|guía">
     <a class="post-card__link" href="/posts/dolor-articular-nutrientes.html">
       <img class="post-card__cover" src="/assets/images/dolor-articular-hero.jpg" alt="" loading="lazy" width="1200" height="420">
       <div class="post-card__body">
@@ -71,7 +75,7 @@
     </a>
   </li>
 
-  <li class="post-card">
+  <li class="post-card" data-search="ajo: guía completa de sus beneficios, la alicina y cómo aprovecharlo alicina, colesterol, presión, defensas y precauciones: todo sobre el ajo, cómo prepararlo para aprovechar sus compuestos y cuándo consultar. nutrición ajo guía" data-tags="nutrición|ajo|guía">
     <a class="post-card__link" href="/posts/ajo-beneficios-alicina.html">
       <img class="post-card__cover" src="/assets/images/ajo-hero.jpg" alt="" loading="lazy" width="1200" height="420">
       <div class="post-card__body">
@@ -88,7 +92,7 @@
     </a>
   </li>
 
-  <li class="post-card">
+  <li class="post-card" data-search="parkinson: qué significa el avance con células madre (y qué falta) el ensayo con células ipsc en kioto reavivó la esperanza. qué se sabe, qué no, y qué podés hacer hoy si vivís con parkinson. parkinson neurociencia células madre" data-tags="parkinson|neurociencia|células madre">
     <a class="post-card__link" href="/posts/parkinson-terapias-regenerativas.html">
       <img class="post-card__cover" src="/assets/images/parkinson-hero.jpg" alt="" loading="lazy" width="1200" height="420">
       <div class="post-card__body">
@@ -105,7 +109,7 @@
     </a>
   </li>
 
-  <li class="post-card">
+  <li class="post-card" data-search="té de hibisco: beneficios reales, evidencia y cómo prepararlo antioxidantes, presión arterial, colesterol y precauciones: lo que la ciencia dice del té de hibisco (agua de jamaica) y cómo aprovecharlo bien. nutrición hibisco guía" data-tags="nutrición|hibisco|guía">
     <a class="post-card__link" href="/posts/te-hibisco-beneficios-presion.html">
       <img class="post-card__cover" src="/assets/images/hibisco-hero.jpg" alt="" loading="lazy" width="1200" height="420">
       <div class="post-card__body">
@@ -122,7 +126,7 @@
     </a>
   </li>
 
-  <li class="post-card">
+  <li class="post-card" data-search="calcificación y congestión: qué hay de cierto en que &#39;toda enfermedad crónica empieza en la cocina&#39; analizamos la idea viral de que las enfermedades crónicas se resumen en calcificación y congestión: qué es real, qué está simplificado de más y qué medidas sí previenen. prevención mitos nutrición" data-tags="prevención|mitos|nutrición">
     <a class="post-card__link" href="/posts/calcificacion-congestion-mitos.html">
       <img class="post-card__cover" src="/assets/images/calcificacion-hero.jpg" alt="" loading="lazy" width="1200" height="420">
       <div class="post-card__body">
@@ -139,71 +143,99 @@
     </a>
   </li>
 
-  <li class="post-card">
-    <a class="post-card__link" href="/posts/hidratacion-diaria.html">
-      <img class="post-card__cover" src="/assets/covers/hidratacion-diaria.svg" alt="" loading="lazy" width="1200" height="420">
+  <li class="post-card" data-search="vinagre de manzana: beneficios reales, riesgos para el estómago y cómo tomarlo seguro qué dice la evidencia del vinagre de manzana para glucosa, peso y digestión, por qué puede dañar el esófago y el estómago, y cómo diluirlo bien. nutrición vinagre de manzana guía" data-tags="nutrición|vinagre de manzana|guía">
+    <a class="post-card__link" href="/posts/vinagre-manzana-estomago.html">
+      <img class="post-card__cover" src="/assets/images/vinagre-hero.jpg" alt="" loading="lazy" width="1200" height="420">
       <div class="post-card__body">
         <div class="post-card__meta">
-          <time datetime="2026-12-10">9 de diciembre de 2026</time>
+          <time datetime="2026-12-15">14 de diciembre de 2026</time>
           <span aria-hidden="true">·</span>
-          <span>1 min de lectura</span>
+          <span>10 min de lectura</span>
         </div>
-        <h3>Hidratación diaria: cuánta agua necesita tu cuerpo</h3>
-        <p>Cómo estimar cuánto líquido tomar, señales de deshidratación y por qué el mito de los 8 vasos no es una regla.</p>
-        <div class="post-card__meta"><span class="tag">nutrición</span><span class="tag">hábitos</span></div>
+        <h3>Vinagre de manzana: beneficios reales, riesgos para el estómago y cómo tomarlo seguro</h3>
+        <p>Qué dice la evidencia del vinagre de manzana para glucosa, peso y digestión, por qué puede dañar el esófago y el estómago, y cómo diluirlo bien.</p>
+        <div class="post-card__meta"><span class="tag">nutrición</span><span class="tag">vinagre de manzana</span><span class="tag">guía</span></div>
         <span class="post-card__more">Leer artículo →</span>
       </div>
     </a>
   </li>
 
-  <li class="post-card">
+  <li class="post-card" data-search="hidratación diaria: cuánta agua necesita tu cuerpo guía completa sobre hidratación: cuánta agua necesita tu cuerpo según tu peso y actividad, señales de deshidratación, qué cuentan como líquidos, alimentos ricos en agua y hábitos simples para beber suficiente cada día. nutrición hábitos hidratación" data-tags="nutrición|hábitos|hidratación">
+    <a class="post-card__link" href="/posts/hidratacion-diaria.html">
+      <img class="post-card__cover" src="/assets/images/hidratacion-hero.jpg" alt="" loading="lazy" width="1200" height="420">
+      <div class="post-card__body">
+        <div class="post-card__meta">
+          <time datetime="2026-12-10">9 de diciembre de 2026</time>
+          <span aria-hidden="true">·</span>
+          <span>8 min de lectura</span>
+        </div>
+        <h3>Hidratación diaria: cuánta agua necesita tu cuerpo</h3>
+        <p>Guía completa sobre hidratación: cuánta agua necesita tu cuerpo según tu peso y actividad, señales de deshidratación, qué cuentan como líquidos, alimentos ricos en agua y hábitos simples para beber suficiente cada día.</p>
+        <div class="post-card__meta"><span class="tag">nutrición</span><span class="tag">hábitos</span><span class="tag">hidratación</span></div>
+        <span class="post-card__more">Leer artículo →</span>
+      </div>
+    </a>
+  </li>
+
+  <li class="post-card" data-search="hábitos simples para dormir mejor guía práctica para dormir mejor: higiene del sueño, rutina nocturna, luz, cafeína, siestas y señales de cuándo consultar por insomnio. sueño bienestar" data-tags="sueño|bienestar">
     <a class="post-card__link" href="/posts/dormir-mejor.html">
-      <img class="post-card__cover" src="/assets/covers/dormir-mejor.svg" alt="" loading="lazy" width="1200" height="420">
+      <img class="post-card__cover" src="/assets/images/dormir-mejor-hero.jpg" alt="" loading="lazy" width="1200" height="420">
       <div class="post-card__body">
         <div class="post-card__meta">
           <time datetime="2026-12-05">4 de diciembre de 2026</time>
           <span aria-hidden="true">·</span>
-          <span>1 min de lectura</span>
+          <span>2 min de lectura</span>
         </div>
         <h3>Hábitos simples para dormir mejor</h3>
-        <p>Rutinas con evidencia razonable para mejorar la calidad del sueño sin comprar nada.</p>
+        <p>Guía práctica para dormir mejor: higiene del sueño, rutina nocturna, luz, cafeína, siestas y señales de cuándo consultar por insomnio.</p>
         <div class="post-card__meta"><span class="tag">sueño</span><span class="tag">bienestar</span></div>
         <span class="post-card__more">Leer artículo →</span>
       </div>
     </a>
   </li>
 
-  <li class="post-card">
+  <li class="post-card" data-search="caminar 30 minutos: el ejercicio más subestimado por qué caminar 30 minutos al día mejora el corazón, el ánimo y el metabolismo: beneficios, cómo empezar y consejos para mantener el hábito. movimiento hábitos" data-tags="movimiento|hábitos">
     <a class="post-card__link" href="/posts/caminar-30-minutos.html">
-      <img class="post-card__cover" src="/assets/covers/caminar-30-minutos.svg" alt="" loading="lazy" width="1200" height="420">
+      <img class="post-card__cover" src="/assets/images/caminar-30-minutos-hero.jpg" alt="" loading="lazy" width="1200" height="420">
       <div class="post-card__body">
         <div class="post-card__meta">
           <time datetime="2026-11-28">27 de noviembre de 2026</time>
           <span aria-hidden="true">·</span>
-          <span>1 min de lectura</span>
+          <span>2 min de lectura</span>
         </div>
         <h3>Caminar 30 minutos: el ejercicio más subestimado</h3>
-        <p>Por qué una caminata diaria tiene impacto real en salud cardiovascular y estado de ánimo.</p>
+        <p>Por qué caminar 30 minutos al día mejora el corazón, el ánimo y el metabolismo: beneficios, cómo empezar y consejos para mantener el hábito.</p>
         <div class="post-card__meta"><span class="tag">movimiento</span><span class="tag">hábitos</span></div>
         <span class="post-card__more">Leer artículo →</span>
       </div>
     </a>
   </li>
       </ul>
+      <p class="no-results" id="no-results" hidden>No se encontraron artículos para esa búsqueda.</p>
     </section>
   </main>
   <footer class="site-footer">
-    <div class="container">
-      <div>
+    <div class="container footer__grid">
+      <div class="footer__brand">
         <strong>Salud Clara</strong>
-        <span>© 2026 · Contenido informativo, no es consejo médico.</span>
+        <p class="footer__eyebrow">Guías claras, sin promesas milagro</p>
+        <p class="footer__tagline">Bienestar que se entiende y se aplica</p>
+        <p class="footer__desc">Artículos de salud y bienestar explicados simple: hábitos, nutrición, sueño y prevención.</p>
+        <span class="footer__legal">© 2026 · Contenido informativo, no es consejo médico.</span>
       </div>
-      <nav aria-label="Pie de página">
-        <a href="/about.html">Sobre</a>
-        <a href="/privacy.html">Privacidad</a>
-        <a href="/rss.xml">RSS</a>
-        <a href="/sitemap.xml">Sitemap</a>
-      </nav>
+      <div class="footer__side">
+        <p class="hero__aside-label">Temas</p>
+        <ul class="hero__topics">
+          <li>Nutrición</li><li>Sueño</li><li>Movimiento</li><li>Prevención</li><li>Hábitos</li>
+        </ul>
+        <p class="hero__count"><strong>9</strong> artículos publicados</p>
+        <nav aria-label="Pie de página" class="footer__nav">
+          <a href="/about.html">Sobre</a>
+          <a href="/privacy.html">Privacidad</a>
+          <a href="/rss.xml">RSS</a>
+          <a href="/sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
     </div>
   </footer>
   <script src="/assets/app.js" defer></script>
