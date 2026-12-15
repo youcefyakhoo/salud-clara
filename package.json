@@ -1,0 +1,11 @@
+{
+  "name": "salud-clara-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Blog estático de salud y bienestar, privacy-first, listo para Cloudflare Pages",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}

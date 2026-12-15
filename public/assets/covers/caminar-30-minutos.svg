@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Caminar 30 minutos: el ejercicio más subestimado">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22c1b4"/>
+      <stop offset="1" stop-color="#0b6b64"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#g)"/>
+  <circle cx="1050" cy="70" r="230" fill="rgba(255,255,255,0.08)"/>
+  <circle cx="170" cy="430" r="190" fill="rgba(255,255,255,0.06)"/>
+  <text x="72" y="130" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" letter-spacing="8" fill="rgba(255,255,255,0.8)">MOVIMIENTO</text>
+  <text x="64" y="345" font-family="Georgia, serif" font-size="250" fill="rgba(255,255,255,0.2)">CM</text>
+  <text x="1130" y="390" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" fill="rgba(255,255,255,0.6)">SALUD CLARA</text>
+</svg>

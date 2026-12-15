@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saludclara.pages.dev/sitemap.xml

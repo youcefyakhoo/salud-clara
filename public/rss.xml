@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Salud Clara</title>
+    <link>https://saludclara.pages.dev/</link>
+    <description>Artículos de salud y bienestar explicados simple: hábitos, nutrición, sueño y prevención.</description>
+    <language>es</language>
+    <atom:link href="https://saludclara.pages.dev/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Dolor articular: guía completa para entenderlo y aliviarlo con la alimentación</title>
+      <link>https://saludclara.pages.dev/posts/dolor-articular-nutrientes.html</link>
+      <guid>https://saludclara.pages.dev/posts/dolor-articular-nutrientes.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Qué ocurre dentro de la articulación, por qué inflama y qué papel juegan la vitamina D, el calcio, el colágeno, el omega-3 y el boro. Una guía práctica, sin promesas mágicas.</description>
+    </item>
+    <item>
+      <title>Ajo: guía completa de sus beneficios, la alicina y cómo aprovecharlo</title>
+      <link>https://saludclara.pages.dev/posts/ajo-beneficios-alicina.html</link>
+      <guid>https://saludclara.pages.dev/posts/ajo-beneficios-alicina.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Alicina, colesterol, presión, defensas y precauciones: todo sobre el ajo, cómo prepararlo para aprovechar sus compuestos y cuándo consultar.</description>
+    </item>
+    <item>
+      <title>Hidratación diaria: cuánta agua necesita tu cuerpo</title>
+      <link>https://saludclara.pages.dev/posts/hidratacion-diaria.html</link>
+      <guid>https://saludclara.pages.dev/posts/hidratacion-diaria.html</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Cómo estimar cuánto líquido tomar, señales de deshidratación y por qué el mito de los 8 vasos no es una regla.</description>
+    </item>
+    <item>
+      <title>Hábitos simples para dormir mejor</title>
+      <link>https://saludclara.pages.dev/posts/dormir-mejor.html</link>
+      <guid>https://saludclara.pages.dev/posts/dormir-mejor.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Rutinas con evidencia razonable para mejorar la calidad del sueño sin comprar nada.</description>
+    </item>
+    <item>
+      <title>Caminar 30 minutos: el ejercicio más subestimado</title>
+      <link>https://saludclara.pages.dev/posts/caminar-30-minutos.html</link>
+      <guid>https://saludclara.pages.dev/posts/caminar-30-minutos.html</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Por qué una caminata diaria tiene impacto real en salud cardiovascular y estado de ánimo.</description>
+    </item>
+  </channel>
+</rss>
