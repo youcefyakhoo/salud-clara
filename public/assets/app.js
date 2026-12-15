@@ -24,4 +24,48 @@
       }, 1500);
     }
   });
+
+
+  // Buscador y filtro por tema (solo en inicio)
+  const searchInput = document.getElementById('article-search');
+  const grid = document.getElementById('posts-grid');
+  if (searchInput && grid) {
+    const cards = Array.from(grid.querySelectorAll('.post-card'));
+    const pills = Array.from(document.querySelectorAll('[data-filter]'));
+    const countEl = document.getElementById('results-count');
+    const emptyEl = document.getElementById('no-results');
+    let activeTag = 'all';
+
+    const norm = (v) => (v || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '');
+
+    const apply = () => {
+      const q = norm(searchInput.value.trim());
+      let visible = 0;
+      cards.forEach((card) => {
+        const hay = norm(card.dataset.search || '');
+        const tags = norm(card.dataset.tags || '');
+        const matchQ = !q || hay.includes(q);
+        const matchTag = activeTag === 'all' || tags.includes(activeTag) || hay.includes(activeTag);
+        const show = matchQ && matchTag;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      if (countEl) countEl.textContent = String(visible);
+      if (emptyEl) emptyEl.hidden = visible !== 0;
+    };
+
+    searchInput.addEventListener('input', apply);
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        activeTag = norm(pill.dataset.filter || 'all');
+        pills.forEach((p) => p.classList.toggle('is-active', p === pill));
+        apply();
+      });
+    });
+  }
+
 })();

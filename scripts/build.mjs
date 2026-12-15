@@ -133,8 +133,9 @@ const posts = JSON.parse(fs.readFileSync(path.join(CONTENT, 'posts.json'), 'utf8
 
 const postCard = (post, index = 0, cover = '') => {
   const featured = index === 0 ? ' post-card--featured' : '';
+  const search = `${post.title} ${post.description} ${post.tags.join(' ')}`.toLowerCase();
   return `
-  <li class="post-card${featured}">
+  <li class="post-card${featured}" data-search="${escapeHtml(search)}" data-tags="${escapeHtml(post.tags.join('|').toLowerCase())}">
     <a class="post-card__link" href="/posts/${post.slug}.html">
       ${cover ? `<img class="post-card__cover" src="${cover}" alt="" loading="lazy" width="1200" height="420">` : ''}
       <div class="post-card__body">
@@ -199,13 +200,23 @@ const topics = ['Nutrición', 'Sueño', 'Movimiento', 'Prevención', 'Hábitos']
 const indexContent = `
   <main>
     <section class="section container home-articles">
-      <div class="section__head">
-        <h1>Últimos artículos</h1>
-        <a href="/rss.xml">RSS</a>
+      <div class="filters">
+        <div class="filters__top">
+          <label class="search" aria-label="Buscar artículos">
+            <svg class="search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="article-search" class="search__input" type="search" placeholder="Buscar artículos..." autocomplete="off" spellcheck="false">
+          </label>
+          <p class="filters__count"><span id="results-count">${posts.length}</span> artículos</p>
+        </div>
+        <div class="filters__tags" aria-label="Filtrar por tema">
+          <button class="filter-pill is-active" type="button" data-filter="all">Todos</button>
+          ${topics.map((t) => `<button class="filter-pill" type="button" data-filter="${escapeHtml(t.toLowerCase())}">${escapeHtml(t)}</button>`).join('')}
+        </div>
       </div>
-      <ul class="post-grid">
+      <ul class="post-grid" id="posts-grid">
         ${posts.map((post, index) => postCard(post, index, covers[post.slug])).join('\n')}
       </ul>
+      <p class="no-results" id="no-results" hidden>No se encontraron artículos para esa búsqueda.</p>
     </section>
   </main>`;
 
