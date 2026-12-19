@@ -43,26 +43,30 @@ const write = (file, contents) => {
 
 // ---------- layout ----------
 
-const head = ({ title, description, canonical, type = 'website' }) => `<!doctype html>
-<html lang="es">
+const head = ({ title, description, canonical, type = 'website', image }) => {
+  const imageUrl = image ? (image.startsWith('http') ? image : SITE.url + image) : '';
+  const imageMeta = imageUrl
+    ? `\n  <meta property=\"og:image\" content=\"${escapeHtml(imageUrl)}\">\n  <meta name=\"twitter:card\" content=\"summary_large_image\">\n  <meta name=\"twitter:image\" content=\"${escapeHtml(imageUrl)}\">`
+    : `\n  <meta name=\"twitter:card\" content=\"summary\">`;
+  return `<!doctype html>
+<html lang=\"es\">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset=\"utf-8\">
+  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">
   <title>${escapeHtml(title)}</title>
-  <meta name="description" content="${escapeHtml(description)}">
-  <link rel="canonical" href="${canonical}">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0f7a5c">
-  <meta property="og:type" content="${type}">
-  <meta property="og:site_name" content="${SITE.name}">
-  <meta property="og:title" content="${escapeHtml(title)}">
-  <meta property="og:description" content="${escapeHtml(description)}">
-  <meta property="og:url" content="${canonical}">
-  <meta property="og:locale" content="${SITE.locale}">
-  <meta name="twitter:card" content="summary">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="alternate" type="application/rss+xml" title="${SITE.name}" href="/rss.xml">
-  <link rel="stylesheet" href="/assets/styles.css">
+  <meta name=\"description\" content=\"${escapeHtml(description)}\">
+  <link rel=\"canonical\" href=\"${canonical}\">
+  <meta name=\"robots\" content=\"index, follow\">
+  <meta name=\"theme-color\" content=\"#0f7a5c\">
+  <meta property=\"og:type\" content=\"${type}\">
+  <meta property=\"og:site_name\" content=\"${SITE.name}\">
+  <meta property=\"og:title\" content=\"${escapeHtml(title)}\">
+  <meta property=\"og:description\" content=\"${escapeHtml(description)}\">
+  <meta property=\"og:url\" content=\"${canonical}\">
+  <meta property=\"og:locale\" content=\"${SITE.locale}\">${imageMeta}
+  <link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">
+  <link rel=\"alternate\" type=\"application/rss+xml\" title=\"${SITE.name}\" href=\"/rss.xml\">
+  <link rel=\"stylesheet\" href=\"/assets/styles.css\">
   <script>
     try {
       const stored = localStorage.getItem('theme');
@@ -72,6 +76,7 @@ const head = ({ title, description, canonical, type = 'website' }) => `<!doctype
   </script>
 </head>
 <body>`;
+};
 
 const header = (current = '') => {
   const link = (href, label, key) =>
@@ -122,8 +127,8 @@ const footer = () => `
 </body>
 </html>`;
 
-const layout = ({ title, description, canonical, current, content, type }) =>
-  head({ title, description, canonical, type }) + header(current) + content + footer();
+const layout = ({ title, description, canonical, current, content, type, image }) =>
+  head({ title, description, canonical, type, image }) + header(current) + content + footer();
 
 // ---------- contenido ----------
 
@@ -274,6 +279,7 @@ for (const post of posts) {
       current: '',
       content,
       type: 'article',
+      image: post.image,
     }),
   );
 }
