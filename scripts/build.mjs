@@ -118,7 +118,9 @@ const footer = () => `
         <p class=\"hero__count\"><strong>${posts.length}</strong> artículos publicados</p>
         <nav aria-label=\"Pie de página\" class=\"footer__nav\">
           <a href=\"/about.html\">Sobre</a>
-          <a href=\"/privacy.html\">Privacidad</a>
+          <a href=\"/aviso-legal.html\">Aviso legal</a>
+          <a href=\"/dmca.html\">DMCA</a>
+          <a href=\"/privacy.html\">Datos y privacidad</a>
           <a href=\"/rss.xml\">RSS</a>
           <a href=\"/sitemap.xml\">Sitemap</a>
         </nav>
@@ -313,23 +315,23 @@ write(
 
 const privacyContent = `
   <main class="page container">
-    <h1>Política de privacidad</h1>
+    <h1>Política de Datos y Privacidad</h1>
     <div class="prose">
       <p>Última actualización: ${formatDate(new Date().toISOString())}.</p>
+      <h2>Responsable</h2>
+      <p>${SITE.name} (${SITE.url}) es un sitio informativo de salud y bienestar. Para consultas sobre privacidad podés escribir a <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
       <h2>Qué datos recopilamos</h2>
-      <p>Ninguno directamente. Este sitio es estático: no tiene formularios, cuentas de usuario ni bases de datos. No usamos cookies de análisis, publicidad ni píxeles de seguimiento de terceros.</p>
-      <h2>Cookies</h2>
-      <p>No usamos cookies. La preferencia de tema claro/oscuro se guarda únicamente en tu navegador (<code>localStorage</code>) y nunca se envía a nuestros servidores. Podés borrarla limpiando los datos del sitio.</p>
-      <h2>Publicidad</h2>
-      <p>Actualmente no mostramos anuncios. Si en el futuro se incorporan (por ejemplo AdSense), esta política se actualizará antes y se pedirá el consentimiento que corresponda.</p>
-      <h2>Servidor y registros</h2>
-      <p>El sitio se sirve a través de Cloudflare Pages. Como cualquier proveedor de hosting, Cloudflare puede registrar datos técnicos de las visitas (dirección IP, agente de usuario, fecha) por seguridad y operación de su red. No tenemos acceso a esos datos para identificarte. Más información en la política de privacidad de Cloudflare.</p>
-      <h2>Enlaces a otros sitios</h2>
-      <p>Los artículos pueden enlazar a sitios externos. No somos responsables de sus prácticas de privacidad.</p>
+      <p>No recopilamos datos personales de forma directa: no hay formularios de registro, cuentas de usuario ni bases de datos propias. La única preferencia que guardamos es el tema claro/oscuro en el <code>localStorage</code> de tu navegador; ese dato no se envía a nuestros servidores.</p>
+      <h2>Cookies y tecnologías similares</h2>
+      <p>Podemos mostrar publicidad a través de Google AdSense. Google y sus socios pueden usar cookies o identificadores similares para mostrar anuncios, medir su rendimiento y, según tu configuración y consentimiento, personalizarlos. Podés gestionar la publicidad personalizada en <a href="https://adssettings.google.com/" rel="noopener noreferrer" target="_blank">Ajustes de anuncios de Google</a> y obtener más información en <a href="https://policies.google.com/technologies/ads" rel="noopener noreferrer" target="_blank">Cómo utiliza Google las cookies en publicidad</a>.</p>
+      <h2>Registros del servidor</h2>
+      <p>El sitio se sirve a través de Cloudflare Pages. Como cualquier proveedor de hosting, Cloudflare puede tratar datos técnicos de las visitas (como dirección IP, agente de usuario y fecha) por motivos de seguridad y operación de la red. No tenemos acceso a esos registros para identificarte personalmente.</p>
+      <h2>Enlaces externos</h2>
+      <p>Los artículos pueden enlazar a sitios de terceros. No somos responsables de sus prácticas de privacidad o contenido.</p>
       <h2>Tus derechos</h2>
-      <p>Aunque no almacenamos datos personales, podés contactarnos en <a href="mailto:${SITE.email}">${SITE.email}</a> para consultas sobre acceso, rectificación, supresión u oposición (GDPR / CCPA / normativas equivalentes). Responderemos en los plazos legales.</p>
+      <p>Podés solicitar acceso, rectificación, supresión u oposición respecto de datos que pudieran tratarse a través de los proveedores indicados, o contactarnos en <a href="mailto:${SITE.email}">${SITE.email}</a>. También podés configurar tu navegador para bloquear o eliminar cookies.</p>
       <h2>Menores</h2>
-      <p>El contenido está dirigido al público general y no recopilamos datos de menores.</p>
+      <p>El contenido está dirigido al público general y no recopilamos deliberadamente datos de menores.</p>
       <h2>Cambios</h2>
       <p>Si esta política cambia, actualizaremos la fecha en esta misma página.</p>
     </div>
@@ -338,11 +340,76 @@ const privacyContent = `
 write(
   'privacy.html',
   layout({
-    title: `Privacidad · ${SITE.name}`,
-    description: 'Política de privacidad: sin cookies, sin rastreadores, sin datos personales.',
+    title: `Política de Datos y Privacidad · ${SITE.name}`,
+    description: 'Política de datos y privacidad de Salud Clara: cookies, publicidad, derechos y contacto.',
     canonical: `${SITE.url}/privacy.html`,
     current: 'privacy',
     content: privacyContent,
+  }),
+);
+
+const avisoLegalContent = `
+  <main class="page container">
+    <h1>Aviso Legal</h1>
+    <div class="prose">
+      <p>Última actualización: ${formatDate(new Date().toISOString())}.</p>
+      <h2>Titular y objeto</h2>
+      <p>${SITE.name} (${SITE.url}) es un sitio web informativo dedicado a contenidos de salud y bienestar. El acceso y uso del sitio implica la aceptación de este aviso legal.</p>
+      <h2>Finalidad informativa</h2>
+      <p>El contenido publicado tiene fines exclusivamente informativos y educativos. No constituye consejo médico, diagnóstico, prescripción ni tratamiento, y no sustituye la consulta con un profesional de la salud cualificado. Ante síntomas, dudas o decisiones sobre tu salud, consultá siempre con un médico u otro profesional competente.</p>
+      <h2>Uso del contenido</h2>
+      <p>Salvo indicación en contrario, los textos y materiales originales de este sitio están destinados a lectura personal. No está permitida su reproducción comercial o redistribución sin autorización previa. Las imágenes utilizadas se publican con licencia indicada en cada artículo (por ejemplo, CC0/Creative Commons) o como material propio.</p>
+      <h2>Responsabilidad</h2>
+      <p>Aunque procuramos que la información sea clara y esté actualizada, no garantizamos su exactitud, integridad o vigencia en todo momento. ${SITE.name} no se hace responsable de decisiones tomadas únicamente con base en el contenido del sitio ni de daños derivados del uso de la información publicada.</p>
+      <h2>Enlaces externos</h2>
+      <p>Este sitio puede incluir enlaces a páginas de terceros. No controlamos ni asumimos responsabilidad por su contenido, disponibilidad o políticas.</p>
+      <h2>Contacto</h2>
+      <p>Para correcciones, consultas o avisos relacionados con el contenido, escribí a <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
+    </div>
+  </main>`;
+
+write(
+  'aviso-legal.html',
+  layout({
+    title: `Aviso Legal · ${SITE.name}`,
+    description: 'Aviso legal de Salud Clara: condiciones de uso, responsabilidad y finalidad informativa.',
+    canonical: `${SITE.url}/aviso-legal.html`,
+    current: '',
+    content: avisoLegalContent,
+  }),
+);
+
+const dmcaContent = `
+  <main class="page container">
+    <h1>Política DMCA / Derechos de Autor</h1>
+    <div class="prose">
+      <p>Última actualización: ${formatDate(new Date().toISOString())}.</p>
+      <h2>Respeto a la propiedad intelectual</h2>
+      <p>${SITE.name} respeta los derechos de autor y la propiedad intelectual de terceros. Si creés que algún contenido publicado en este sitio infringe tus derechos, podés enviarnos una notificación para revisarlo.</p>
+      <h2>Cómo enviar una notificación</h2>
+      <p>Enviá un correo a <a href="mailto:${SITE.email}">${SITE.email}</a> con el asunto “DMCA / Derechos de autor” e incluí:</p>
+      <ul>
+        <li>Identificación de la obra protegida que considerás infringida.</li>
+        <li>URL exacta del material en ${SITE.url} que querés reportar.</li>
+        <li>Tu nombre y un medio de contacto (correo electrónico).</li>
+        <li>Una declaración de buena fe indicando que el uso no está autorizado por el titular, su agente o la ley.</li>
+        <li>Una declaración de que la información enviada es precisa y, bajo pena de perjurio, que sos el titular o estás autorizado a actuar en su nombre.</li>
+      </ul>
+      <h2>Qué haremos</h2>
+      <p>Tras recibir una notificación completa, revisaremos el material reportado y podremos retirarlo, despublicarlo o añadir la atribución/licencia correspondiente cuando proceda.</p>
+      <h2>Contranotificación</h2>
+      <p>Si considerás que el material fue retirado por error o identificación incorrecta, podés responder al mismo correo con la información que respalde tu derecho a publicar el contenido.</p>
+    </div>
+  </main>`;
+
+write(
+  'dmca.html',
+  layout({
+    title: `DMCA · ${SITE.name}`,
+    description: 'Política DMCA y de derechos de autor de Salud Clara: cómo reportar contenido infractor.',
+    canonical: `${SITE.url}/dmca.html`,
+    current: '',
+    content: dmcaContent,
   }),
 );
 
@@ -370,6 +437,8 @@ const urls = [
   { loc: `${SITE.url}/`, lastmod: posts[0]?.date ?? new Date().toISOString().slice(0, 10) },
   ...posts.map((post) => ({ loc: `${SITE.url}/posts/${post.slug}.html`, lastmod: post.date })),
   { loc: `${SITE.url}/about.html`, lastmod: new Date().toISOString().slice(0, 10) },
+  { loc: `${SITE.url}/aviso-legal.html`, lastmod: new Date().toISOString().slice(0, 10) },
+  { loc: `${SITE.url}/dmca.html`, lastmod: new Date().toISOString().slice(0, 10) },
   { loc: `${SITE.url}/privacy.html`, lastmod: new Date().toISOString().slice(0, 10) },
 ];
 
