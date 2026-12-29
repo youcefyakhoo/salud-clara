@@ -344,7 +344,9 @@ const privacyContent = `
       <h2>Qué datos recopilamos</h2>
       <p>No recopilamos datos personales de forma directa: no hay formularios de registro, cuentas de usuario ni bases de datos propias. La única preferencia que guardamos es el tema claro/oscuro en el <code>localStorage</code> de tu navegador; ese dato no se envía a nuestros servidores.</p>
       <h2>Cookies y tecnologías similares</h2>
-      <p>Podemos mostrar publicidad a través de Google AdSense. Google y sus socios pueden usar cookies o identificadores similares para mostrar anuncios, medir su rendimiento y, según tu configuración y consentimiento, personalizarlos. Podés gestionar la publicidad personalizada en <a href="https://adssettings.google.com/" rel="noopener noreferrer" target="_blank">Ajustes de anuncios de Google</a> y obtener más información en <a href="https://policies.google.com/technologies/ads" rel="noopener noreferrer" target="_blank">Cómo utiliza Google las cookies en publicidad</a>.</p>
+      <p>Mostramos publicidad a través de Ezoic y sus socios publicitarios. Ezoic y terceros pueden usar cookies o identificadores similares para mostrar anuncios, medir su rendimiento y, según tu configuración y consentimiento, personalizarlos. El consentimiento se gestiona mediante la plataforma de consentimiento (CMP) incluida en el sitio.</p>
+      <span id="ezoic-privacy-policy-embed"></span>
+      <p>Podés gestionar tus preferencias de privacidad y publicidad desde el aviso de consentimiento del sitio o desde el enlace de divulgaciones de Ezoic que aparece arriba. También podés configurar tu navegador para bloquear o eliminar cookies.</p>
       <h2>Registros del servidor</h2>
       <p>El sitio se sirve a través de Cloudflare Pages. Como cualquier proveedor de hosting, Cloudflare puede tratar datos técnicos de las visitas (como dirección IP, agente de usuario y fecha) por motivos de seguridad y operación de la red. No tenemos acceso a esos registros para identificarte personalmente.</p>
       <h2>Enlaces externos</h2>
