@@ -51,6 +51,14 @@ const head = ({ title, description, canonical, type = 'website', image }) => {
   return `<!doctype html>
 <html lang=\"es\">
 <head>
+  <script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js"></script>
+  <script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js"></script>
+  <script async src="//www.ezojs.com/ezoic/sa.min.js"></script>
+  <script>
+    window.ezstandalone = window.ezstandalone || {};
+    ezstandalone.cmd = ezstandalone.cmd || [];
+  </script>
+  <script src="//ezoicanalytics.com/analytics.js"></script>
   <meta charset=\"utf-8\">
   <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">
   <title>${escapeHtml(title)}</title>
@@ -208,6 +216,11 @@ const topics = ['Nutrición', 'Sueño', 'Movimiento', 'Prevención', 'Hábitos']
 
 const indexContent = `
   <main>
+    <script>
+      ezstandalone.cmd.push(function () {
+        ezstandalone.showAds({ location: "top_of_page" });
+      });
+    </script>
     <section class="section container home-articles">
       <div class="filters">
         <div class="filters__top">
@@ -267,7 +280,17 @@ for (const post of posts) {
         <span>${readingTime(post.content)} min de lectura</span>
       </div>
     </header>
+    <script>
+      ezstandalone.cmd.push(function () {
+        ezstandalone.showAds({ location: "under_page_title" });
+      });
+    </script>
     <article class="prose">${post.content}</article>
+    <script>
+      ezstandalone.cmd.push(function () {
+        ezstandalone.showAds({ location: "bottom_of_page" });
+      });
+    </script>
     <footer class="article__footer">
       <a class="button" href="/">← Volver al inicio</a>
       <button class="button" type="button" data-copy-link>Copiar enlace</button>
