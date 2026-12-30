@@ -284,17 +284,30 @@ for (const post of posts) {
         ezstandalone.showAds({ location: "under_page_title" });
       });
     </script>
+    <!-- annonce display top -->
+    <div style="margin: 18px 0;">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-5634091835281348"
+           data-ad-slot="6197589012"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
     <article class="prose">${post.content}</article>
-    <!-- annonce display -->
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-5634091835281348"
-         data-ad-slot="6197589012"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>
-         (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
+    <!-- annonce autorelaxed bottom -->
+    <div style="margin: 24px 0;">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-format="autorelaxed"
+           data-ad-client="ca-pub-5634091835281348"
+           data-ad-slot="9200679388"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
     <script>
       ezstandalone.cmd.push(function () {
         ezstandalone.showAds({ location: "bottom_of_page" });
