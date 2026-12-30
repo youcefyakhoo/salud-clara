@@ -59,6 +59,7 @@ const head = ({ title, description, canonical, type = 'website', image }) => {
     ezstandalone.cmd = ezstandalone.cmd || [];
   </script>
   <script src="//ezoicanalytics.com/analytics.js"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script>
   <meta charset=\"utf-8\">
   <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">
   <title>${escapeHtml(title)}</title>
@@ -284,6 +285,16 @@ for (const post of posts) {
       });
     </script>
     <article class="prose">${post.content}</article>
+    <!-- annonce display -->
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-5634091835281348"
+         data-ad-slot="6197589012"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+         (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
     <script>
       ezstandalone.cmd.push(function () {
         ezstandalone.showAds({ location: "bottom_of_page" });
