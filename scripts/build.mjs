@@ -51,6 +51,7 @@ const head = ({ title, description, canonical, type = 'website', image }) => {
   return `<!doctype html>
 <html lang=\"es\">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-7120528236246998">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5634091835281348" crossorigin="anonymous"></script>
   <meta charset=\"utf-8\">
   <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">
